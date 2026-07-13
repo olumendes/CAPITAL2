@@ -1,0 +1,31 @@
+HTTP/1.1 200 OK
+Date: Tue, 07 Jul 2026 13:26:17 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-robots-tag: noindex
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=gF4eH4L0DwCP7rWEDaxCPYh5TOA9fg8LPdGPZagnmPxL8CHy36aEO48120y20tBQgPydJe5jJI2lUmLGdSSqWfPWs2mQWa%2Bq%2F%2FJvkmseEwAUKBLEyvweWUESMO5CFn3wyc15oLKAcwHyGdecW6zpDoABSCCQ8l8%3D"}]}
+Server: cloudflare
+CF-RAY: a1772e153dc5f239-GRU
+alt-svc: h3=":443"; ma=86400
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello world project</title>
+    <script type="module" crossorigin src="/assets/index-DTl1frIN.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Biz3ZLg6.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+  </body>
+</html>

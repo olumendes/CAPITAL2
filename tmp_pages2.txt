@@ -1,0 +1,56 @@
+HTTP/1.1 200 OK
+Date: Tue, 07 Jul 2026 13:27:16 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Cache-Control: public, max-age=0, must-revalidate
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-robots-tag: noindex
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=u4JsKaSux6x8wzXKsHUE9d5XwncZPIDvEdvPDzoZ3SXfdJbgx7Cq0JRGRy2bPFaZSgUu8oco%2B0gpY6dllmq5DjJlytyIZk9t%2Faw0zAwCiULwtIsqQs9ZWkbgVSs22tNfCByBDixmhr1K5SvJYolHXqfRO7MFLzU%3D"}]}
+Server: cloudflare
+CF-RAY: a1772f854b2d887b-GRU
+alt-svc: h3=":443"; ma=86400
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello world project</title>
+    <script>
+      // Runtime shim: redirect client calls to /api/pierre/* to the server Worker.
+      (function(){
+        const WORKER_ORIGIN = 'https://capital.capital-finance.workers.dev';
+        const origFetch = window.fetch.bind(window);
+        window.fetch = function(input, init){
+          try{
+            if (typeof input === 'string' && input.startsWith('/api/pierre')) {
+              return origFetch(WORKER_ORIGIN + input, init);
+            }
+            if (input instanceof Request) {
+              try{
+                const url = new URL(input.url);
+                if (url.pathname.startsWith('/api/pierre')) {
+                  const newUrl = WORKER_ORIGIN + url.pathname + url.search;
+                  const newReq = new Request(newUrl, input);
+                  return origFetch(newReq, init);
+                }
+              }catch(e){}
+            }
+          }catch(e){}
+          return origFetch(input, init);
+        };
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DTl1frIN.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Biz3ZLg6.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+  </body>
+</html>
